@@ -32,8 +32,9 @@ const JoinMeeting = () => {
     let socket = null;
     let pc = null;
 
-    // Connect to Socket.IO dynamically based on current host
-    socket = io(`http://${window.location.hostname}:5000`);
+    // Connect to Socket.IO dynamically based on current host or production URL
+    const backendUrl = import.meta.env.VITE_BACKEND_URL || `http://${window.location.hostname}:5000`;
+    socket = io(backendUrl);
     socketRef.current = socket;
 
     // Check if browser supports mediaDevices (requires HTTPS or localhost)
